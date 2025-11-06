@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>专属表白页</title>
+    <style>
+        /* 基础样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+        /* 主容器 */
+        .container {
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            color: #ff4b5c;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        /* 按钮样式 */
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            background: #ff4b5c;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background: #ff6b81;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 75, 92, 0.4);
+        }
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s;
+        }
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            animation: zoomIn 0.5s;
+        }
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        @keyframes zoomIn {
+            from {transform: scale(0);}
+            to {transform: scale(1);}
+        }
+        /* 爱心动画 */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4b5c;
+            transform: rotate(45deg);
+            animation: float 3s infinite ease-in-out;
+        }
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4b5c;
+            border-radius: 50%;
+        }
+        .heart:before {top: -10px; left: 0;}
+        .heart:after {top: 0; left: -10px;}
+        @keyframes float {
+            0%, 100% {transform: rotate(45deg) translateY(0);}
+            50% {transform: rotate(45deg) translateY(-20px);}
+        }
+    </style>
+</head>
+<body>
+    <!-- 爱心背景 -->
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- 主内容区 -->
+    <div class="container">
+        <h1>💖 有句话想对你说 💖</h1>
+        <p>点击下方按钮，接收我的心意~</p>
+        <button class="btn" onclick="openModal()">打开心意</button>
+    </div>
+    
+    <!-- 弹窗1：确认心意 -->
+    <div class="modal" id="modal1">
+        <div class="modal-content">
+            <h2>✨ 其实... ✨</h2>
+            <p style="font-size: 1.5em; color: #ff4b5c; margin: 30px 0;">我喜欢你很久了！</p>
+            <button class="btn" onclick="closeModal('modal1'); openModal('modal2')">继续</button>
+            <button class="btn" onclick="refuse()">拒绝</button>
+        </div>
+    </div>
+    
+    <!-- 弹窗2：甜蜜告白 -->
+    <div class="modal" id="modal2">
+        <div class="modal-content">
+            <h2>💘 专属告白 💘</h2>
+            <p style="font-size: 1.2em; line-height: 1.8;">
+                从遇见你的那一刻起，<br>
+                世界都变得温柔起来。<br>
+                想和你一起看日出日落，<br>
+                想和你一起经历所有美好。<br>
+                你愿意做我的另一半吗？
+            </p>
+            <button class="btn" onclick="accept()">我愿意</button>
+            <button class="btn" onclick="closeModal('modal2'); openModal('modal1')">返回</button>
+        </div>
+    </div>
+    
+    <!-- 弹窗3：接受结果 -->
+    <div class="modal" id="modal3">
+        <div class="modal-content">
+            <h2>🎉 太好了！ 🎉</h2>
+            <p style="font-size: 1.5em; color: #ff4b5c; margin: 30px 0;">我们在一起吧！</p>
+            <p>往后余生，风雪是你，平淡是你~</p>
+            <button class="btn" onclick="closeModal('modal3'); createHearts()">撒花庆祝</button>
+        </div>
+    </div>
+    
+    <!-- 弹窗4：拒绝结果 -->
+    <div class="modal" id="modal4">
+        <div class="modal-content">
+            <h2>😢 好吧... 😢</h2>
+            <p>虽然有点难过，但我会继续努力的！</p>
+            <button class="btn" onclick="closeModal('modal4'); openModal('modal1')">再给一次机会</button>
+        </div>
+    </div>
+
+    <script>
+        // 打开弹窗
+        function openModal(modalId = 'modal1') {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        // 关闭弹窗
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        // 接受表白
+        function accept() {
+            closeModal('modal2');
+            openModal('modal3');
+        }
+        // 拒绝表白
+        function refuse() {
+            closeModal('modal1');
+            openModal('modal4');
+        }
+        // 创建爱心
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                // 随机位置
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                // 随机大小
+                const size = Math.random() * 15 + 10;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                // 随机动画延迟
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heartsContainer.appendChild(heart);
+                // 3秒后移除
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
